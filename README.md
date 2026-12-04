@@ -68,8 +68,6 @@ An earlier pass also showed two rules misfiring: `network_exfil` treated `curl .
 
 ## Design choices
 
-- **Standard library only.** Nothing to install.
-- **Pure detectors.** Each rule takes events and returns findings, so it is easy to test and could be called from a hook unchanged.
 - **Shell commands are tokenised, not grepped.** Commands are split on control operators outside quotes, heredocs are dropped, and rules look at the leading program, so `grep "rm -rf"` or a commit message is not flagged.
 - **Privacy filter first.** Scope and exclusions are applied before any rule runs, so excluded content never reaches a detector. The whole-session mode is stricter, but on my transcripts it removed 91% of sessions, because a memory file mentioning an excluded project is injected into almost every session.
 - **Redaction before output.** Evidence is redacted when a finding is created and again on output (keys, tokens, emails, phone numbers, long hex or base64, home paths, configured terms). Projects appear as `project-01` and so on; the mapping is never written to disk.
